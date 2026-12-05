@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DashboardPage from "./features/dashboard/pages/DashboardPage";
+import CartsPage from "./features/carts/pages/CartsPage";
 import Sidebar from "./components/layout/Sidebar";
 import Navbar from "./components/layout/Navbar";
 
@@ -14,6 +15,15 @@ function App() {
     setActivePath(path);
     window.history.pushState({}, "", path);
   };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActivePath(window.location.pathname || "/dashboard");
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   return (
     <div
@@ -34,8 +44,9 @@ function App() {
           onLogout={() => {}}
         />
 
-        <main className="min-h-[calc(100vh-90px)] p-4 sm:p-7">
+        <main className="min-h-[calc(100vh-90px)] bg-page p-4 sm:p-7">
           {activePath === "/dashboard" && <DashboardPage />}
+          {activePath === "/carts" && <CartsPage />}
         </main>
       </div>
     </div>
