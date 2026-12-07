@@ -2,12 +2,14 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import DashboardLayout from "../app/DashboardLayout";
 import Login from "../components/Login";
 import { GuestRoute, ProtectedRoute } from "../features/auth/RouteGuards";
+import CartsPage from "../features/carts/pages/CartsPage";
 import DashboardPage from "../features/dashboard/pages/DashboardPage";
 import ProductsList from "../features/products/pages/ProductsList";
 import AddProductForm from "../features/products/components/AddProductForm";
 
 const pages = [
   { path: "/dashboard", element: <DashboardPage /> },
+  { path: "/carts", element: <CartsPage /> },
   { path: "/products", element: <ProductsList /> },
   { path: "/products/add", element: <AddProductForm /> },
 ];
@@ -15,7 +17,6 @@ const pages = [
 const placeholderRoutes = [
   { path: "/users", title: "Users" },
   { path: "/orders", title: "Orders" },
-  { path: "/carts", title: "Carts" },
   { path: "/settings", title: "Settings" },
 ];
 
